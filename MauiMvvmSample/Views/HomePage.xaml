@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="MauiMvvmSample.Views.HomePage"
+    xmlns:cards="clr-namespace:MauiMvvmSample.Views"
     Title="Home">
 
     <VerticalStackLayout
@@ -19,14 +20,36 @@
 
 
         <Label
-            Text="Home Page"
-            FontSize="32"
-            HorizontalOptions="Center" />
+           Text="מדריך המשחק"
+           FontSize="30"
+           FontAttributes="Bold"
+           HorizontalTextAlignment="Center" />
 
-        <Label
-            Text="דך נחיתה"
-            HorizontalOptions="Center"
-            HorizontalTextAlignment="Center" />
+        <CarouselView ItemsSource="{Binding Pages}"
+             Position="{Binding CurrentIndex, Mode=TwoWay}">
+
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+                    <cards:GuideCard />
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+
+        </CarouselView>
+
+        <HorizontalStackLayout
+           HorizontalOptions="Center"
+           Spacing="20">
+
+            <Button
+               Text="הקודם"
+               Command="{Binding PreviousPageCommand}" />
+
+            <Button
+               Text="הבא"
+               Command="{Binding NextPageCommand}" />
+
+        </HorizontalStackLayout>
+
 
     </VerticalStackLayout>
 
